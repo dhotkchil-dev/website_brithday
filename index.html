@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.5), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(255,105,180,.25), transparent 30%),
+        linear-gradient(135deg, #ffd6e7, #ffb6d5, #f78fbd);
+    color: #7a2850;
+}
+
+/* ================= BACKGROUND ================= */
+
+.bg-heart {
+    position: fixed;
+    font-size: 20px;
+    opacity: .45;
+    animation: floatHeart linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .5;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ================= SCREEN ================= */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .8s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.95);
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* ================= COUNTDOWN ================= */
+
+#countdown {
+    flex-direction: column;
+}
+
+.count-number {
+    font-size: 130px;
+    font-weight: 700;
+    color: white;
+    text-shadow:
+        0 0 20px #ff4f9a,
+        0 0 50px #ff4f9a;
+    animation: countPop .8s ease;
+}
+
+.count-text {
+    color: white;
+    font-size: 16px;
+    letter-spacing: 4px;
+}
+
+@keyframes countPop {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(.9);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================= CALENDAR ================= */
+
+.calendar-container {
+    text-align: center;
+}
+
+.intro {
+    font-family: 'Great Vibes', cursive;
+    font-size: 46px;
+    color: #a52d61;
+    margin-bottom: 18px;
+}
+
+.calendar {
+    width: 330px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(139, 27, 77, .2);
+    border: 1px solid rgba(255,255,255,.8);
+    animation: calendarIn 1s ease;
+}
+
+@keyframes calendarIn {
+    from {
+        transform: translateY(50px) rotate(-4deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+.month {
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #a72e62;
+}
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+}
+
+.weekdays div {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c45b85;
+}
+
+.days div {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.days div:not(.empty):hover {
+    background: #ffd1e3;
+}
+
+.birthday-date {
+    position: relative;
+    background: linear-gradient(135deg, #ff4f9a, #e72d79);
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 5px 18px rgba(231,45,121,.45);
+    animation: pulseDate 1.6s infinite;
+}
+
+.birthday-date::after {
+    content: "♥";
+    position: absolute;
+    top: -12px;
+    right: -2px;
+    font-size: 13px;
+    color: #ff4f9a;
+}
+
+@keyframes pulseDate {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.calendar-caption {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #9b466c;
+}
+
+.next-btn {
+    margin-top: 25px;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg,#ff4f9a,#d92c75);
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(217,44,117,.35);
+    transition: .3s;
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(217,44,117,.45);
+}
+
+/* ================= GIFT ================= */
+
+.gift-container {
+    text-align: center;
+}
+
+.gift-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #a52d61;
+    margin-bottom: 30px;
+}
+
+.gift {
+    position: relative;
+    width: 160px;
+    height: 130px;
+    margin: auto;
+    cursor: pointer;
+    animation: giftFloat 2s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.box {
+    position: absolute;
+    bottom: 0;
+    width: 160px;
+    height: 100px;
+    background: linear-gradient(135deg,#ff5fa5,#e72f78);
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(150,30,80,.25);
+}
+
+.box::after {
+    content: "";
+    position: absolute;
+    left: 68px;
+    top: 0;
+    width: 25px;
+    height: 100%;
+    background: #ffd1e3;
+}
+
+.lid {
+    position: absolute;
+    top: 15px;
+    left: -8px;
+    width: 176px;
+    height: 32px;
+    background: linear-gradient(135deg,#ff73b2,#ed397f);
+    border-radius: 7px;
+    z-index: 2;
+}
+
+.lid::after {
+    content: "";
+    position: absolute;
+    left: 75px;
+    width: 25px;
+    height: 32px;
+    background: #ffd1e3;
+}
+
+.ribbon {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border: 7px solid #ffd1e3;
+    border-radius: 50%;
+    top: -15px;
+    z-index: 3;
+}
+
+.ribbon.left {
+    left: 55px;
+}
+
+.ribbon.right {
+    left: 80px;
+}
+
+.gift-hint {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #994266;
+}
+
+/* ================= MESSAGE CARD ================= */
+
+.message-scene {
+    width: 340px;
+    height: 440px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.message-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(.4,.2,.2,1);
+}
+
+.message-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 25px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 20px 60px rgba(121,35,75,.25);
+    border: 1px solid rgba(255,255,255,.9);
+}
+
+.card-front {
+    text-align: center;
+}
+
+.envelope-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0%,100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.card-front h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #a52d61;
+}
+
+.card-front p {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    overflow: hidden;
+}
+
+.card-back h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    color: #c62e70;
+    margin-bottom: 18px;
+}
+
+.card-back p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #75445b;
+}
+
+.signature {
+    margin-top: 20px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: #b52d66;
+}
+
+/* ================= PHOTO ================= */
+
+.photo-frame {
+    width: 330px;
+    background: rgba(255,255,255,.85);
+    padding: 12px 12px 25px;
+    border-radius: 12px;
+    box-shadow: 0 25px 70px rgba(120,20,70,.3);
+    transform: rotate(-2deg);
+    animation: photoIn 1s ease;
+}
+
+@keyframes photoIn {
+    from {
+        transform: scale(.5) rotate(-15deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(-2deg);
+        opacity: 1;
+    }
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.photo-caption {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    margin-top: 12px;
+    color: #a72e62;
+}
+
+.final-text {
+    position: absolute;
+    bottom: 25px;
+    font-size: 11px;
+    color: #9b466c;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:500px) {
+    .intro,
+    .gift-title {
+        font-size: 40px;
+    }
+
+    .calendar {
+        width: 310px;
+    }
+
+    .message-scene {
+        width: 310px;
+        height: 420px;
+    }
+
+    .photo-frame {
+        width: 300px;
+    }
+
+    .photo-frame img {
+        height: 330px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Hearts -->
+<div class="bg-heart" style="left:5%; animation-duration:8s;">♡</div>
+<div class="bg-heart" style="left:15%; animation-duration:11s; animation-delay:2s;">♥</div>
+<div class="bg-heart" style="left:30%; animation-duration:9s; animation-delay:4s;">♡</div>
+<div class="bg-heart" style="left:50%; animation-duration:13s; animation-delay:1s;">♥</div>
+<div class="bg-heart" style="left:70%; animation-duration:10s; animation-delay:3s;">♡</div>
+<div class="bg-heart" style="left:88%; animation-duration:12s; animation-delay:5s;">♥</div>
+
+
+<!-- ================= COUNTDOWN ================= -->
+
+<section id="countdown" class="screen active">
+    <div class="count-number" id="number">3</div>
+    <div class="count-text">A LITTLE SURPRISE FOR YOU</div>
+</section>
+
+
+<!-- ================= CALENDAR ================= -->
+
+<section id="calendarScreen" class="screen">
+
+    <div class="calendar-container">
+
+        <div class="intro">
+            Hari Spesialmu 💗
+        </div>
+
+        <div class="calendar">
+
+            <div class="month">
+                Agustus 2026
+            </div>
+
+            <div class="weekdays">
+                <div>MIN</div>
+                <div>SEN</div>
+                <div>SEL</div>
+                <div>RAB</div>
+                <div>KAM</div>
+                <div>JUM</div>
+                <div>SAB</div>
+            </div>
+
+            <div class="days">
+
+                <div class="empty"></div>
+                <div class="empty"></div>
+                <div class="empty"></div>
+                <div class="empty"></div>
+
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+
+                <div>4</div>
+                <div>5</div>
+                <div>6</div>
+                <div>7</div>
+                <div>8</div>
+
+                <div class="birthday-date">9</div>
+
+                <div>10</div>
+
+                <div>11</div>
+                <div>12</div>
+                <div>13</div>
+                <div>14</div>
+                <div>15</div>
+                <div>16</div>
+                <div>17</div>
+
+                <div>18</div>
+                <div>19</div>
+                <div>20</div>
+                <div>21</div>
+                <div>22</div>
+                <div>23</div>
+                <div>24</div>
+
+                <div>25</div>
+                <div>26</div>
+                <div>27</div>
+                <div>28</div>
+                <div>29</div>
+                <div>30</div>
+                <div>31</div>
+
+            </div>
+
+            <div class="calendar-caption">
+                ✨ 9 Agustus — hari yang spesial ✨
+            </div>
+
+        </div>
+
+        <button class="next-btn" onclick="showGift()">
+            Lanjut 💕
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GIFT ================= -->
+
+<section id="giftScreen" class="screen">
+
+    <div class="gift-container">
+
+        <div class="gift-title">
+            Ada sesuatu untukmu...
+        </div>
+
+        <div class="gift" onclick="openGift()">
+
+            <div class="ribbon left"></div>
+            <div class="ribbon right"></div>
+
+            <div class="lid"></div>
+
+            <div class="box"></div>
+
+        </div>
+
+        <div class="gift-hint">
+            Klik kadonya 🎁
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MESSAGE ================= -->
+
+<section id="messageScreen" class="screen">
+
+    <div class="message-scene" onclick="flipCard()">
+
+        <div class="message-card" id="messageCard">
+
+            <div class="card-face card-front">
+
+                <div class="envelope-icon">
+                    💌
+                </div>
+
+                <h2>
+                    Untukmu
+                </h2>
+
+                <p>
+                    Ada pesan kecil yang ingin kusampaikan...
+                </p>
+
+                <p style="margin-top:25px;">
+                    <b>Klik untuk membuka 💗</b>
+                </p>
+
+            </div>
+
+
+            <div class="card-face card-back">
+
+                <h1>
+                    Happy Birthday alvi cantik💖
+                </h1>
+
+                <p>
+                    Selamat ulang tahun! 🎂💗
+                    Semoga di usia yang baru ini,
+                    semua hal baik datang menghampiri.
+                </p>
+
+                <p style="margin-top:15px;">
+                    Semoga selalu diberikan kesehatan,
+                    kebahagiaan, dan banyak alasan
+                    untuk tersenyum setiap hari.
+                </p>
+
+                <p style="margin-top:15px;">
+                    Jangan pernah berhenti menjadi
+                    seseorang yang luar biasa.
+                    Nikmati setiap proses dan
+                    perjalanan hidupmu.
+                </p>
+
+                <div class="signature">
+                    With love ♡
+                </div>
+
+                <p style="margin-top:15px;font-size:11px;">
+                    Klik sekali lagi untuk melihat kejutan terakhir ✨
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PHOTO ================= -->
+
+<section id="photoScreen" class="screen">
+
+    <div class="photo-frame">
+
+        <!-- GANTI FOTO DI SINI -->
+        <img src="alviya.jpg" alt="Foto kenangan">
+
+        <div class="photo-caption">
+            A beautiful day to remember ♡
+        </div>
+
+    </div>
+
+    <div class="final-text">
+        9 • AGUSTUS • 2026
+    </div>
+
+</section>
+
+
+<script>
+
+/* ================= SCREEN CONTROL ================= */
+
+function showScreen(id) {
+
+    document.querySelectorAll('.screen')
+        .forEach(screen => {
+            screen.classList.remove('active');
+        });
+
+    setTimeout(() => {
+        document.getElementById(id)
+            .classList.add('active');
+    }, 100);
+
+}
+
+
+/* ================= COUNTDOWN ================= */
+
+let count = 3;
+
+const number = document.getElementById("number");
+
+const countdownTimer = setInterval(() => {
+
+    count--;
+
+    if (count > 0) {
+
+        number.innerText = count;
+
+        number.style.animation = "none";
+
+        void number.offsetWidth;
+
+        number.style.animation = "countPop .8s ease";
+
+    } else {
+
+        clearInterval(countdownTimer);
+
+        setTimeout(() => {
+
+            showScreen("calendarScreen");
+
+        }, 600);
+
+    }
+
+}, 1000);
+
+
+/* ================= GIFT ================= */
+
+function showGift() {
+
+    showScreen("giftScreen");
+
+}
+
+
+function openGift() {
+
+    showScreen("messageScreen");
+
+}
+
+
+/* ================= MESSAGE ================= */
+
+let flipped = false;
+
+function flipCard() {
+
+    if (!flipped) {
+
+        document.getElementById("messageCard")
+            .classList.add("flipped");
+
+        flipped = true;
+
+    } else {
+
+        showScreen("photoScreen");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
